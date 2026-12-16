@@ -22,9 +22,23 @@ $PRODUCT_CATALOG = [
 ];
 
 $productInfo = $PRODUCT_CATALOG[$productId] ?? $PRODUCT_CATALOG['dasa-expenses'];
-$pageTitle = $productInfo['name'] . ' | DASA TECH Software Solutions';
-$pageDescription = 'Discover ' . $productInfo['name'] . ' (' . $productInfo['category'] . ') by DASA TECH. Enterprise-grade software engineering, custom ERP platforms, and industrial automation designed for scale.';
+$pageTitle = $productInfo['name'] . ' | DASA TECH';
+$pageDescription = 'Discover ' . $productInfo['name'] . ' (' . $productInfo['category'] . ') by DASA TECH, Erode, India. Enterprise ERP, IoT, and FinOps software engineered for scale.';
 $canonicalPath = '/products/' . $productId;
+require_once __DIR__ . '/../includes/seo.php';
+$extraSchemas = [
+    seo_software_schema(
+        $productInfo['name'],
+        $productInfo['category'],
+        $pageDescription,
+        $productInfo['liveUrl'] ?? ('https://dasatech.in/products/' . $productId)
+    ),
+    seo_breadcrumb_schema([
+        ['name' => 'Home', 'url' => 'https://dasatech.in/'],
+        ['name' => 'Products', 'url' => 'https://dasatech.in/products'],
+        ['name' => $productInfo['name'], 'url' => 'https://dasatech.in/products/' . $productId],
+    ]),
+];
 
 include __DIR__ . '/../includes/header.php';
 

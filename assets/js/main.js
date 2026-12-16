@@ -151,38 +151,40 @@
     });
   }
 
-  // 6. Blog Search & Category Filter
+  // 6. Blog Search & Category Filter (legacy fallback if not using #blog-3d-stage)
   const blogSearch = document.getElementById('blog-search-input');
   const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
   const blogCards = document.querySelectorAll('[data-blog-card]');
   let activeBlogCat = 'All Topics';
 
-  function filterBlogs() {
-    const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
-    blogCards.forEach((card) => {
-      const cat = card.getAttribute('data-category');
-      const text = card.getAttribute('data-search') || '';
-      const matchCat = activeBlogCat === 'All Topics' || cat === activeBlogCat;
-      const matchSearch = !q || text.includes(q);
-      card.classList.toggle('hidden', !(matchCat && matchSearch));
-    });
-  }
-  if (blogSearch) {
-    blogSearch.addEventListener('input', filterBlogs);
-  }
-  if (blogFilterBtns.length) {
-    blogFilterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeBlogCat = btn.getAttribute('data-blog-filter');
-        blogFilterBtns.forEach((b) => {
-          const active = b === btn;
-          b.className = active
-            ? 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white shadow-md'
-            : 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-white border border-[#EFE6D8] text-slate-600 hover:border-amber-300 hover:text-black';
-        });
-        filterBlogs();
+  if (!document.getElementById('blog-3d-stage')) {
+    function filterBlogs() {
+      const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
+      blogCards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const text = card.getAttribute('data-search') || '';
+        const matchCat = activeBlogCat === 'All Topics' || cat === activeBlogCat;
+        const matchSearch = !q || text.includes(q);
+        card.classList.toggle('hidden', !(matchCat && matchSearch));
       });
-    });
+    }
+    if (blogSearch) {
+      blogSearch.addEventListener('input', filterBlogs);
+    }
+    if (blogFilterBtns.length) {
+      blogFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBlogCat = btn.getAttribute('data-blog-filter');
+          blogFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white shadow-md'
+              : 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-white border border-[#EFE6D8] text-slate-600 hover:border-amber-300 hover:text-black';
+          });
+          filterBlogs();
+        });
+      });
+    }
   }
 
   // 7. Generic Tabs Container (DASA EXPENCES Modules)

@@ -125,6 +125,11 @@ switch (true) {
         require __DIR__ . '/pages/blog-erp-south-india.php';
         break;
 
+    case preg_match('#^/blog/([a-z0-9-]+)$#', $path, $m):
+        $slug = $m[1];
+        require __DIR__ . '/pages/blog-post.php';
+        break;
+
     case $path === '/careers':
         require __DIR__ . '/pages/careers.php';
         break;

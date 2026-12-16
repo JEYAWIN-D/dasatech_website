@@ -1,11 +1,13 @@
 <?php
 require_once __DIR__ . '/icons.php';
-$pageTitle = $pageTitle ?? 'DASA TECH — Enterprise Custom ERP, AI Software & Industrial IoT Systems';
-$pageDescription = $pageDescription ?? 'DASA TECH engineers mission-critical custom ERP software, industrial IoT automation, AI computer vision, and enterprise cloud systems in Erode, Tamil Nadu, South India.';
-$pageKeywords = $pageKeywords ?? 'DASA TECH, custom ERP development South India, textile ERP Tirupur, school ERP Tamil Nadu, pharmacy billing ERP, DASA EXPENCES SaaS, industrial IoT automation Coimbatore Erode, custom software development India';
+require_once __DIR__ . '/seo.php';
+$pageTitle = $pageTitle ?? 'DASA TECH — Custom ERP, IoT & AI Software India';
+$pageDescription = $pageDescription ?? 'DASA TECH engineers custom ERP software, Industrial & Home IoT automation, AI voice CRM, and FinOps SaaS from Erode, Tamil Nadu for India & global enterprises.';
+$pageKeywords = $pageKeywords ?? 'Custom ERP Development India, IoT Textile & Garment ERP, School Management ERP Tamil Nadu, Zero-Rewiring Smart Home Automation India, AI Call Summarization & Voice-to-Text CRM, Software Development Company in Erode, Industrial IoT Solutions Tirupur & Erode';
 $canonicalPath = $canonicalPath ?? '/';
 $canonicalUrl = 'https://dasatech.in' . ($canonicalPath === '/' ? '/' : rtrim($canonicalPath, '/'));
 $schemaJson = $schemaJson ?? null;
+$extraSchemas = $extraSchemas ?? [];
 ?>
 <!doctype html>
 <html lang="en">
@@ -67,44 +69,14 @@ $schemaJson = $schemaJson ?? null;
     <!-- Compiled Tailwind + Luxury Brand Stylesheet -->
     <link rel="stylesheet" href="/assets/css/style.css?v=20261209" />
 
+    <!-- Entity Disambiguation Organization & LocalBusiness Schema -->
+    <script type="application/ld+json"><?= json_encode(seo_organization_schema(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
     <?php if ($schemaJson): ?>
     <script type="application/ld+json"><?= is_string($schemaJson) ? $schemaJson : json_encode($schemaJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-    <?php else: ?>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "DASA TECH Software Solutions",
-      "alternateName": "DASA TECH",
-      "url": "https://dasatech.in",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://dasatech.in/favicon-512x512.png",
-        "width": 512,
-        "height": 512
-      },
-      "image": "https://dasatech.in/dasa-wordmark.png",
-      "description": "Enterprise custom ERP software, industrial IoT automation, AI computer vision, and cloud systems engineering company in Erode, Tamil Nadu, South India.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Erode",
-        "addressRegion": "Tamil Nadu",
-        "addressCountry": "IN"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-76399-30148",
-        "contactType": "sales",
-        "areaServed": "IN",
-        "availableLanguage": ["English", "Tamil"]
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/jeyawin-d/",
-        "https://signal.me/#u/dasatech.99"
-      ]
-    }
-    </script>
     <?php endif; ?>
+    <?php foreach ($extraSchemas as $es): ?>
+    <script type="application/ld+json"><?= is_string($es) ? $es : json_encode($es, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php endforeach; ?>
   </head>
   <body class="font-body min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-white text-slate-900 flex flex-col justify-between relative selection:bg-amber-500 selection:text-white">
 <?php include __DIR__ . '/nav.php'; ?>
