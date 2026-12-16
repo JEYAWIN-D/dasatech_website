@@ -151,40 +151,132 @@
     });
   }
 
-  // 6. Blog Search & Category Filter (legacy fallback if not using #blog-3d-stage)
+  // 6. Blog Search & Category Filter
   const blogSearch = document.getElementById('blog-search-input');
   const blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
   const blogCards = document.querySelectorAll('[data-blog-card]');
   let activeBlogCat = 'All Topics';
 
-  if (!document.getElementById('blog-3d-stage')) {
-    function filterBlogs() {
-      const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
-      blogCards.forEach((card) => {
-        const cat = card.getAttribute('data-category');
-        const text = card.getAttribute('data-search') || '';
-        const matchCat = activeBlogCat === 'All Topics' || cat === activeBlogCat;
-        const matchSearch = !q || text.includes(q);
-        card.classList.toggle('hidden', !(matchCat && matchSearch));
-      });
-    }
-    if (blogSearch) {
-      blogSearch.addEventListener('input', filterBlogs);
-    }
-    if (blogFilterBtns.length) {
-      blogFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeBlogCat = btn.getAttribute('data-blog-filter');
-          blogFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.className = active
-              ? 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white shadow-md'
-              : 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-white border border-[#EFE6D8] text-slate-600 hover:border-amber-300 hover:text-black';
-          });
-          filterBlogs();
+  function filterBlogs() {
+    const q = (blogSearch ? blogSearch.value : '').trim().toLowerCase();
+    blogCards.forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      const text = card.getAttribute('data-search') || '';
+      const matchCat = activeBlogCat === 'All Topics' || cat === activeBlogCat;
+      const matchSearch = !q || text.includes(q);
+      card.classList.toggle('hidden', !(matchCat && matchSearch));
+    });
+  }
+  if (blogSearch) {
+    blogSearch.addEventListener('input', filterBlogs);
+  }
+  if (blogFilterBtns.length) {
+    blogFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBlogCat = btn.getAttribute('data-blog-filter');
+        blogFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 text-white shadow-md'
+            : 'px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer bg-white/95 border border-[#CBD5E1] text-[#0F172A] hover:border-amber-400';
         });
+        filterBlogs();
+      });
+    });
+  }
+
+  // 6b. Blog 3D Scroll View / Clean Reader View + Center Focal Snap
+  const blogRoot = document.getElementById('blog-page-root');
+  const blogToggleBtn = document.getElementById('blog-view-toggle');
+  const blogToggleKnob = document.getElementById('blog-toggle-knob');
+  const blogLabel3d = document.getElementById('blog-toggle-label-3d');
+  const blogLabelClean = document.getElementById('blog-toggle-label-clean');
+  const blog3dCards = document.querySelectorAll('[data-blog-3d-card]');
+
+  if (blogRoot && blog3dCards.length) {
+    let is3dMode = localStorage.getItem('dasa_blog_view') !== 'clean';
+    let rafPending = false;
+
+    function syncToggleUI() {
+      const mobile = window.innerWidth < 768;
+      blogRoot.classList.toggle('blog-clean-mode', !is3dMode || mobile);
+
+      if (blogToggleBtn) {
+        blogToggleBtn.setAttribute('aria-checked', String(is3dMode));
+        blogToggleBtn.classList.toggle('bg-amber-500', is3dMode);
+        blogToggleBtn.classList.toggle('bg-slate-400', !is3dMode);
+      }
+      if (blogToggleKnob) {
+        blogToggleKnob.style.transform = is3dMode ? 'translateX(0px)' : 'translateX(24px)';
+      }
+      if (blogLabel3d && blogLabelClean) {
+        blogLabel3d.className = is3dMode
+          ? 'text-xs font-mono font-bold px-2.5 py-1 rounded-xl bg-[#0F172A] text-[#F8FAFC] transition-colors'
+          : 'text-xs font-mono font-bold px-2.5 py-1 rounded-xl text-[#475569] transition-colors';
+        blogLabelClean.className = !is3dMode
+          ? 'text-xs font-mono font-bold px-2.5 py-1 rounded-xl bg-[#0F172A] text-[#F8FAFC] transition-colors'
+          : 'text-xs font-mono font-bold px-2.5 py-1 rounded-xl text-[#475569] transition-colors';
+      }
+    }
+
+    function updateBlog3dTransforms() {
+      rafPending = false;
+      const mobile = window.innerWidth < 768;
+      if (!is3dMode || mobile) {
+        blog3dCards.forEach((card) => {
+          card.classList.add('is-focal');
+          card.style.transform = 'none';
+        });
+        return;
+      }
+
+      const vh = window.innerHeight || 900;
+      const centerY = vh * 0.5;
+      const focalBand = vh * 0.24;
+
+      blog3dCards.forEach((card) => {
+        if (card.classList.contains('hidden')) return;
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height * 0.5;
+        const offset = cardCenter - centerY;
+
+        // Inside center viewport focal zone -> snap 100% flat & razor-sharp (0deg, no scale)
+        if (Math.abs(offset) <= focalBand) {
+          card.classList.add('is-focal');
+          card.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
+        } else {
+          card.classList.remove('is-focal');
+          const norm = Math.max(-1, Math.min(1, offset / (vh * 0.65)));
+          const rotX = (-norm * 5.5).toFixed(2);
+          card.style.transform = `perspective(1400px) rotateX(${rotX}deg) rotateY(0deg)`;
+        }
       });
     }
+
+    function schedule3dUpdate() {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateBlog3dTransforms);
+      }
+    }
+
+    if (blogToggleBtn) {
+      blogToggleBtn.addEventListener('click', () => {
+        is3dMode = !is3dMode;
+        localStorage.setItem('dasa_blog_view', is3dMode ? '3d' : 'clean');
+        syncToggleUI();
+        schedule3dUpdate();
+      });
+    }
+
+    window.addEventListener('scroll', schedule3dUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      syncToggleUI();
+      schedule3dUpdate();
+    }, { passive: true });
+
+    syncToggleUI();
+    updateBlog3dTransforms();
   }
 
   // 7. Generic Tabs Container (DASA EXPENCES Modules)
