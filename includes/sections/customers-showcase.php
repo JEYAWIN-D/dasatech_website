@@ -100,6 +100,26 @@ $CUSTOMERS_DATA = [
       'Cross-Border Trade Collaboration & Inquiry Dispatch',
     ],
   ],
+  [
+    'id' => 'dhanvanthiri-foods',
+    'name' => 'Dhanvanthiri Foods',
+    'tagline' => 'Feel The Taste',
+    'industry' => 'Food Manufacturing, Spices & FMCG Distribution',
+    'icon' => 'package-check',
+    'badge' => 'FOODS & FMCG ERP',
+    'logo' => '/assets/img/customers/dhanvanthiri-foods.png',
+    'logoBg' => 'bg-white',
+    'logoBorder' => 'border-emerald-200',
+    'logoScale' => 'max-h-24 max-w-[160px]',
+    'solutionTitle' => 'Food Processing, Batch Traceability & Wholesale Billing ERP',
+    'description' => 'Integrated food manufacturing and distribution software streamlining raw material procurement, hygienic batch processing, packaged SKU inventory, and multi-channel wholesale GST billing.',
+    'modules' => [
+      'Raw Ingredient Procurement & Batch Quality Tracking',
+      'Recipe Formulation, Packaging & Finished Goods Ledger',
+      'Distributor Order Management & Automated GST Invoicing',
+      'Real-Time Stock Ageing & Reorder Level Alerts',
+    ],
+  ],
 ];
 ?>
 <section class="relative py-20 lg:py-28 bg-[#FAF7F2] overflow-hidden border-t border-b border-[#EFE6D8] select-none" data-customers-showcase>
