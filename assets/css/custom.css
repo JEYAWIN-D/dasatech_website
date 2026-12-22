@@ -121,3 +121,11 @@ details summary::-webkit-details-marker { display: none; }
   .lg\:items-end { align-items: flex-end; }
   .lg\:self-auto { align-self: auto; }
 }
+
+/* Hero Background Opacity & Gradient Safeguards */
+.opacity-35 { opacity: 0.35; }
+.opacity-40 { opacity: 0.4; }
+.opacity-45 { opacity: 0.45; }
+.via-\[\#0E0A12\]\/70 { --tw-gradient-via: rgba(14, 10, 18, 0.7); }
+.to-\[\#0E0A12\]\/40 { --tw-gradient-to: rgba(14, 10, 18, 0.4); }
+.to-\[\#0A0D18\]\/30 { --tw-gradient-to: rgba(10, 13, 24, 0.3); }

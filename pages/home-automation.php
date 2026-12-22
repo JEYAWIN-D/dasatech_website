@@ -18,8 +18,12 @@ include __DIR__ . '/../includes/header.php';
 <div class="min-h-screen bg-[#FAF7F2] text-[#141017] select-none pt-16 sm:pt-20">
 
   <!-- HERO -->
-  <section class="bg-[#0E0A12] text-white py-20 sm:py-28">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16 space-y-6">
+  <section class="relative bg-[#0E0A12] text-white py-20 sm:py-28 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="/assets/img/services/home-automation.jpg" alt="Nexomatic x DASA TECH Smart Home Automation" class="w-full h-full object-cover opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0A12] via-[#0E0A12]/70 to-[#0E0A12]/40"></div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16 relative z-10 space-y-6">
       <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
         <?= icon('home', 'w-3.5 h-3.5 text-amber-400') ?>
         <span>Nexomatic – In Collaboration with DASA TECH</span>

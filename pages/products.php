@@ -186,8 +186,8 @@ $filterTabs = [
   <!-- 1. HERO -->
   <section class="relative min-h-[85vh] lg:min-h-screen flex items-end pb-16 sm:pb-24 overflow-hidden bg-[#0A0D18] select-none pt-28 sm:pt-32">
     <div class="absolute inset-0 z-0 overflow-hidden" data-parallax-bg>
-      <img src="/project-pg.png" alt="DASA TECH Enterprise Software Platforms" class="w-full h-full object-cover opacity-75" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D18] via-[#0A0D18]/65 to-[#0A0D18]/25 pointer-events-none"></div>
+      <img src="/textile-iot-erp.jpg" alt="DASA TECH Enterprise Software Platforms" class="w-full h-full object-cover opacity-45" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D18] via-[#0A0D18]/65 to-[#0A0D18]/30 pointer-events-none"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[#0A0D18]/80 via-[#0A0D18]/40 to-transparent pointer-events-none"></div>
     </div>
 

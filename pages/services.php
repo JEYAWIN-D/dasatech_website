@@ -25,9 +25,9 @@ include __DIR__ . '/../includes/header.php';
 
   <!-- HERO -->
   <section class="relative pt-32 sm:pt-40 pb-20 sm:pb-24 bg-[#0E0A12] text-white overflow-hidden">
-    <div class="absolute inset-0 z-0 opacity-30">
-      <img src="/service-pg.png" alt="DASA TECH Enterprise Engineering Services" class="w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0A12] via-[#0E0A12]/75 to-[#0E0A12]/45"></div>
+    <div class="absolute inset-0 z-0">
+      <img src="/assets/img/services/business-automation.jpg" alt="DASA TECH Enterprise Engineering Services" class="w-full h-full object-cover opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0A12] via-[#0E0A12]/70 to-[#0E0A12]/40"></div>
     </div>
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 relative z-10 space-y-6">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">

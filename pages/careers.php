@@ -65,8 +65,12 @@ $OPEN_POSITIONS = [
 ];
 ?>
 <div class="min-h-screen bg-[#FAF7F2] text-[#141017] select-none">
-  <section class="pt-32 sm:pt-40 pb-20 bg-[#0E0A12] text-white">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-6">
+  <section class="relative pt-32 sm:pt-40 pb-20 bg-[#0E0A12] text-white overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="/assets/img/services/software-development.jpg" alt="Careers at DASA TECH" class="w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0A12] via-[#0E0A12]/75 to-[#0E0A12]/45"></div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10 space-y-6">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
         <?= icon('briefcase', 'w-3.5 h-3.5 text-amber-400') ?>
         <span>CAREERS AT DASA TECH</span>

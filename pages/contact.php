@@ -21,8 +21,12 @@ $ESTIMATOR_PROJECTS = [
 <div class="min-h-screen bg-[#FAF7F2] text-[#141017] select-none">
 
   <!-- HERO -->
-  <section class="pt-32 sm:pt-40 pb-16 bg-[#0E0A12] text-white border-b border-amber-500/20">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 space-y-5">
+  <section class="relative pt-32 sm:pt-40 pb-16 bg-[#0E0A12] text-white border-b border-amber-500/20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="/assets/img/services/crm-automation.jpg" alt="Contact DASA TECH Engineering Consultation" class="w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0E0A12] via-[#0E0A12]/75 to-[#0E0A12]/45"></div>
+    </div>
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10 space-y-5">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>DIRECT ENGINEERING CONSULTATION</span>
