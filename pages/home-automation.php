@@ -196,6 +196,15 @@ include __DIR__ . '/../includes/header.php';
     </div>
   </section>
 
-  <?php include __DIR__ . '/../includes/sections/cta.php'; ?>
+  <?php
+  require_once __DIR__ . '/../includes/services/catalog.php';
+  $srv = $SERVICES_CATALOG['home-automation'];
+  include __DIR__ . '/../includes/services/architecture-diagram.php';
+  include __DIR__ . '/../includes/services/deliverables-grid.php';
+  ?>
+
+  <div id="service-enquiry">
+    <?php include __DIR__ . '/../includes/sections/cta.php'; ?>
+  </div>
 </div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
