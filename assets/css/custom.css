@@ -129,3 +129,26 @@ details summary::-webkit-details-marker { display: none; }
 .via-\[\#0E0A12\]\/70 { --tw-gradient-via: rgba(14, 10, 18, 0.7); }
 .to-\[\#0E0A12\]\/40 { --tw-gradient-to: rgba(14, 10, 18, 0.4); }
 .to-\[\#0A0D18\]\/30 { --tw-gradient-to: rgba(10, 13, 24, 0.3); }
+
+/* Unique Service Layout Utilities */
+.bg-\[\#0B0910\] { background-color: #0B0910 !important; }
+.bg-\[\#15111D\]\/95 { background-color: rgba(21, 17, 29, 0.95) !important; }
+.bg-\[\#241B2F\] { background-color: #241B2F !important; }
+.from-\[\#0B0910\] { --tw-gradient-from: #0B0910; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.via-\[\#0B0910\]\/85 { --tw-gradient-via: rgba(11, 9, 16, 0.85); }
+.to-\[\#0B0910\]\/45 { --tw-gradient-to: rgba(11, 9, 16, 0.45); }
+.via-\[\#141017\]\/80 { --tw-gradient-via: rgba(20, 16, 23, 0.8); }
+.to-\[\#141017\]\/30 { --tw-gradient-to: rgba(20, 16, 23, 0.3); }
+.border-4 { border-width: 4px; }
+.border-l-2 { border-left-width: 2px; }
+.border-rose-200\/70 { border-color: rgba(254, 205, 211, 0.7); }
+.rounded-\[2\.5rem\] { border-radius: 2.5rem; }
+.rounded-\[2rem\] { border-radius: 2rem; }
+.max-h-\[480px\] { max-height: 480px; }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pl-4 { padding-left: 1rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.max-w-md { max-width: 28rem; }
+@media (min-width: 1024px) {
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
