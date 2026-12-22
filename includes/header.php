@@ -1,11 +1,24 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    $savePath = session_save_path();
+    if ($savePath === '' || !@is_writable($savePath)) {
+        @session_save_path(sys_get_temp_dir());
+    }
+    @session_start();
+}
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(24));
+}
+$csrfToken = $_SESSION['csrf_token'];
+
 require_once __DIR__ . '/icons.php';
-$pageTitle = $pageTitle ?? 'DASA TECH — Enterprise Custom ERP, AI Software & Industrial IoT Systems';
-$pageDescription = $pageDescription ?? 'DASA TECH engineers mission-critical custom ERP software, industrial IoT automation, AI computer vision, and enterprise cloud systems in Erode, Tamil Nadu, South India.';
-$pageKeywords = $pageKeywords ?? 'DASA TECH, custom ERP development South India, textile ERP Tirupur, school ERP Tamil Nadu, pharmacy billing ERP, DASA EXPENCES SaaS, industrial IoT automation Coimbatore Erode, custom software development India';
+$pageTitle = $pageTitle ?? 'DASA TECH — Custom ERP, Software, IoT, Smart Home & Digital Marketing';
+$pageDescription = $pageDescription ?? 'DASA TECH Software Solutions (Erode, Tamil Nadu) builds custom ERP platforms, websites, mobile apps, industrial IoT, smart home automation, and SEO/GEO/AEO digital marketing.';
+$pageKeywords = $pageKeywords ?? 'Custom ERP Software Development Company, ERP Software Development in Tamil Nadu, Business Automation Solutions, School ERP Software, Pharmacy ERP Software, Textile ERP Software, Custom Software Development, Website Development Company, Mobile App Development Company, Industrial IoT Solutions, Smart Home Automation, Digital Marketing Agency, SEO and GEO Services, DASA TECH';
 $canonicalPath = $canonicalPath ?? '/';
 $canonicalUrl = 'https://dasatech.in' . ($canonicalPath === '/' ? '/' : rtrim($canonicalPath, '/'));
 $schemaJson = $schemaJson ?? null;
+$faqSchema = $faqSchema ?? null;
 ?>
 <!doctype html>
 <html lang="en">
@@ -66,6 +79,7 @@ $schemaJson = $schemaJson ?? null;
 
     <!-- Compiled Tailwind + Luxury Brand Stylesheet -->
     <link rel="stylesheet" href="/assets/css/style.css?v=20261209" />
+    <link rel="stylesheet" href="/assets/css/custom.css?v=20261222" />
 
     <?php if ($schemaJson): ?>
     <script type="application/ld+json"><?= is_string($schemaJson) ? $schemaJson : json_encode($schemaJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
@@ -104,6 +118,17 @@ $schemaJson = $schemaJson ?? null;
       ]
     }
     </script>
+    <?php endif; ?>
+    <?php if (!empty($faqSchema)): ?>
+    <script type="application/ld+json"><?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn($f) => [
+            '@type' => 'Question',
+            'name' => $f['q'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]
+        ], $faqSchema)
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
     <?php endif; ?>
   </head>
   <body class="font-body min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-white text-slate-900 flex flex-col justify-between relative selection:bg-amber-500 selection:text-white">
