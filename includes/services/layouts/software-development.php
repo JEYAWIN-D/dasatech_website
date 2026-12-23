@@ -84,7 +84,7 @@ render_service_breadcrumb($srv);
       </div>
       <div class="lg:col-span-6">
         <div class="rounded-3xl overflow-hidden border border-[#EFE6D8] shadow-xl bg-white aspect-[4/3]">
-          <img src="/assets/img/services/crm-automation.jpg" alt="Enterprise application dashboard and custom software interface" loading="lazy" class="w-full h-full object-cover" />
+          <img src="/assets/img/services/software-api-cloud.jpg" alt="Software architect and backend engineer reviewing API microservices and cloud database telemetry" loading="lazy" class="w-full h-full object-cover" />
         </div>
       </div>
     </div>

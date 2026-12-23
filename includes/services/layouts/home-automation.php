@@ -39,15 +39,25 @@ render_service_breadcrumb($srv);
 
   <!-- Local Control vs Remote Internet Accuracy Panel -->
   <section class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-2 gap-8">
-    <div class="rounded-3xl bg-white border border-[#EFE6D8] p-7 sm:p-9 space-y-4 shadow-sm">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700">WORKS LOCALLY ON YOUR HOME NETWORK</span>
-      <h2 class="font-display font-black text-2xl text-[#141017]">Tactile Switches &amp; Local Scenes</h2>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Physical wall switches, water-level tank cutoffs, and supported local hub scenes continue operating reliably inside your home even during internet interruptions.</p>
+    <div class="rounded-3xl bg-white border border-[#EFE6D8] overflow-hidden shadow-sm">
+      <div class="h-56 overflow-hidden">
+        <img src="/assets/img/services/home-touch-panel.jpg" alt="Smart glass touch keypad beside automated curtains in modern Indian home" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-7 sm:p-9 space-y-4">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-700">WORKS LOCALLY ON YOUR HOME NETWORK</span>
+        <h2 class="font-display font-black text-2xl text-[#141017]">Tactile Switches &amp; Local Scenes</h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Physical wall switches, water-level tank cutoffs, and supported local hub scenes continue operating reliably inside your home even during internet interruptions.</p>
+      </div>
     </div>
-    <div class="rounded-3xl bg-[#141017] text-white p-7 sm:p-9 space-y-4 shadow-lg">
-      <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">REQUIRES INTERNET CONNECTION</span>
-      <h2 class="font-display font-black text-2xl text-white">Remote App Control &amp; Away Alerts</h2>
-      <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Checking gates while traveling, viewing Nexomatic CCTV remotely, voice assistants, and receiving gas-leak or elderly-care alerts away from home use encrypted cloud relay.</p>
+    <div class="rounded-3xl bg-[#141017] text-white overflow-hidden shadow-lg">
+      <div class="h-56 overflow-hidden">
+        <img src="/assets/img/services/home-security-gate.jpg" alt="Modern Indian villa with automated smart sliding gate and CCTV security" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-7 sm:p-9 space-y-4">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-300">REQUIRES INTERNET CONNECTION</span>
+        <h2 class="font-display font-black text-2xl text-white">Remote App Control &amp; Away Alerts</h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Checking gates while traveling, viewing Nexomatic CCTV remotely, voice assistants, and receiving gas-leak or elderly-care alerts away from home use encrypted cloud relay.</p>
+      </div>
     </div>
   </section>
 

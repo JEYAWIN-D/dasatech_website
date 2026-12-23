@@ -38,11 +38,19 @@ render_service_breadcrumb($srv);
     </div>
   </section>
 
-  <!-- 4-Quadrant Commerce Funnel -->
+  <!-- 4-Quadrant Commerce Funnel + Fulfillment Visual -->
   <section class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-20 space-y-10">
-    <div class="max-w-3xl space-y-2">
-      <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-700">STOREFRONT TO FULFILLMENT</span>
-      <h2 class="font-display font-black text-3xl sm:text-4xl text-[#141017]">Built for Conversion, Checkout Trust &amp; Dispatch</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 space-y-3">
+        <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-700">STOREFRONT TO FULFILLMENT</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-[#141017]">Built for Conversion, Checkout Trust &amp; Dispatch</h2>
+        <p class="text-slate-600 text-base leading-relaxed"><?= htmlspecialchars($srv['solution']) ?></p>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl overflow-hidden border border-[#EFE6D8] shadow-lg aspect-[4/3]">
+          <img src="/assets/img/services/ecom-warehouse-dispatch.jpg" alt="E-commerce fulfillment team packing orders with shipping labels and dashboard" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+      </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <?php foreach ([

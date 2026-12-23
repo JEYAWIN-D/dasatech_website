@@ -38,6 +38,30 @@ render_service_breadcrumb($srv);
     </div>
   </section>
 
+  <!-- Studio Production & SEO Analytics Dual Showcase -->
+  <section class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 pt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="rounded-3xl bg-white border border-[#EFE6D8] overflow-hidden shadow-sm">
+      <div class="h-56 overflow-hidden">
+        <img src="/assets/img/services/dm-product-shoot.jpg" alt="Commercial product photography and Reels studio shoot" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-7 space-y-2">
+        <span class="font-mono text-xs font-bold text-amber-700 uppercase">CREATIVE PRODUCTION STUDIO</span>
+        <h2 class="font-display font-black text-2xl text-[#141017]">Reels Shooting &amp; Product Photography</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">On-location factory/product shoots, motion-graphics Reels, and brand posters engineered for Instagram, Facebook, and YouTube Shorts.</p>
+      </div>
+    </div>
+    <div class="rounded-3xl bg-white border border-[#EFE6D8] overflow-hidden shadow-sm">
+      <div class="h-56 overflow-hidden">
+        <img src="/assets/img/services/dm-seo-analytics.jpg" alt="SEO and digital marketing specialists reviewing search analytics" loading="lazy" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-7 space-y-2">
+        <span class="font-mono text-xs font-bold text-emerald-700 uppercase">SEARCH &amp; PERFORMANCE ANALYTICS</span>
+        <h2 class="font-display font-black text-2xl text-[#141017]">SEO, GEO, AEO &amp; ROI Reporting</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">Keyword intent mapping, Google Search Console indexing, GA4 lead tracking, and Google/Meta ad optimization with clear monthly reports.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 5 Search Optimization Disciplines Strip -->
   <section class="bg-white border-b border-[#EFE6D8] py-16">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 space-y-8">

@@ -58,7 +58,10 @@ render_service_breadcrumb($srv);
   <!-- ERP Categories Showcase -->
   <section class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-20 space-y-10">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-3xl overflow-hidden border border-[#EFE6D8] shadow-lg aspect-[4/3]">
+          <img src="/assets/img/services/erp-warehouse-tablet.jpg" alt="Enterprise warehouse and inventory manager reviewing stock analytics on tablet" loading="lazy" class="w-full h-full object-cover" />
+        </div>
         <div class="rounded-3xl overflow-hidden border border-[#EFE6D8] shadow-lg aspect-[4/3]">
           <img src="/smart-garment-iot-factory.jpg" alt="Industrial and textile ERP floor management" loading="lazy" class="w-full h-full object-cover" />
         </div>

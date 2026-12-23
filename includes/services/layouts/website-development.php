@@ -45,9 +45,21 @@ render_service_breadcrumb($srv);
     </div>
   </section>
 
-  <!-- Website Types + Included vs Additional Transparency -->
+  <!-- Website Types + UI/UX Studio + Included vs Additional Transparency -->
   <section class="bg-white py-16 sm:py-20 border-b border-[#EFE6D8]">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl overflow-hidden border border-[#EFE6D8] shadow-lg aspect-[4/3]">
+            <img src="/assets/img/services/web-uiux-studio.jpg" alt="UI/UX designer sketching website wireframes beside responsive desktop layout" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-700">DESIGN TO DEPLOYMENT</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-[#141017]">Custom Wireframes, Fast Code &amp; Search Readiness</h2>
+          <p class="text-slate-600 text-base leading-relaxed"><?= htmlspecialchars($srv['solution']) ?></p>
+        </div>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <?php foreach ($srv['features'] as $fIdx => $feat): ?>
           <div class="rounded-2xl bg-[#FAF7F2] border border-[#EFE6D8] p-6 space-y-2.5">
