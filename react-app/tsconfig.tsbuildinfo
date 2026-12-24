@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/3d/herosculpture.tsx","./src/components/layout/footer.tsx","./src/components/layout/glassnavbar.tsx","./src/components/layout/stickycontactbar.tsx","./src/data/sitedata.ts","./src/pages/homepage.tsx","./src/pages/serviceprototypepage.tsx"],"version":"5.9.3"}
