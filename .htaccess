@@ -3,6 +3,7 @@ ErrorDocument 503 /error_pages/503.html
 # END MilesWeb-ErrorPages
 
 Options -MultiViews -Indexes
+DirectoryIndex index.html index.php
 RewriteEngine On
 
 # Force HTTPS in production
@@ -10,17 +11,20 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Preserved External Redirects
+RewriteRule ^pharmacy(-erp)?/?$ https://pharmacy.dasatech.in/ [R=302,L]
+
 # Protect sensitive data and hidden directories
 RewriteRule ^data/ - [F,L]
 RewriteRule ^\.git - [F,L]
 
-# Serve existing files and directories directly
+# Serve existing files and directories directly (including /api/contact.php & /assets/*)
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Route all other requests to index.php front controller
-RewriteRule ^ index.php [QSA,L]
+# Route all React SPA paths to index.html
+RewriteRule ^ index.html [QSA,L]
 
 # Security Headers
 <IfModule mod_headers.c>

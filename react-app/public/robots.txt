@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+Disallow: /includes/
+Disallow: /pages/
+
+Sitemap: https://dasatech.in/sitemap.xml
