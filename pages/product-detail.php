@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/../includes/products/catalog.php';
-
 $productId = $productId ?? 'dasa-expenses';
 
 $PRODUCT_CATALOG = [
@@ -11,7 +9,7 @@ $PRODUCT_CATALOG = [
     'factory-erp' => ['name' => 'IoT Textile ERP', 'category' => 'Textile & Garment IoT'],
     'warehouse-erp' => ['name' => 'DASA WMS Hub', 'category' => 'Logistics & Supply Chain'],
     'ecommerce-engine' => ['name' => 'DASA CommerceEngine', 'category' => 'E-Commerce & Retail'],
-    'snapshare-social' => ['name' => 'DASA SnapShare / SnapFlow Studio AI', 'category' => 'Photography Studio & Event Management'],
+    'snapshare-social' => ['name' => 'DASA SnapFlow Studio AI', 'category' => 'Creative Media & AI Studio'],
     'school-erp' => ['name' => 'DASA EduCore Campus ERP', 'category' => 'Education & Academics'],
     'iot-telemetry' => ['name' => 'DASA EdgeMesh IoT', 'category' => 'Smart Automation Solutions'],
     'home-automation' => ['name' => 'DASA SmartHome Automation', 'category' => 'Smart Automation Solutions'],
@@ -24,47 +22,9 @@ $PRODUCT_CATALOG = [
 ];
 
 $productInfo = $PRODUCT_CATALOG[$productId] ?? $PRODUCT_CATALOG['dasa-expenses'];
-$prod = $PRODUCTS_DETAIL_CATALOG[$productId] ?? null;
-
 $pageTitle = $productInfo['name'] . ' | DASA TECH Software Solutions';
-$pageDescription = $prod ? $prod['intro'] : ('Discover ' . $productInfo['name'] . ' (' . $productInfo['category'] . ') by DASA TECH in Erode, Tamil Nadu.');
+$pageDescription = 'Discover ' . $productInfo['name'] . ' (' . $productInfo['category'] . ') by DASA TECH. Enterprise-grade software engineering, custom ERP platforms, and industrial automation designed for scale.';
 $canonicalPath = '/products/' . $productId;
-if ($prod && !empty($prod['img'])) {
-    $ogImage = 'https://dasatech.in' . $prod['img'];
-}
-
-$schemaJson = [
-    '@context' => 'https://schema.org',
-    '@graph' => [
-        [
-            '@type' => 'BreadcrumbList',
-            'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://dasatech.in/'],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Products', 'item' => 'https://dasatech.in/products'],
-                ['@type' => 'ListItem', 'position' => 3, 'name' => $productInfo['name'], 'item' => 'https://dasatech.in' . $canonicalPath],
-            ],
-        ],
-        [
-            '@type' => 'SoftwareApplication',
-            'name' => $productInfo['name'],
-            'applicationCategory' => $productInfo['category'],
-            'operatingSystem' => 'Web, Android, iOS',
-            'description' => $pageDescription,
-            'provider' => [
-                '@type' => 'Organization',
-                'name' => 'DASA TECH Software Solutions',
-                'url' => 'https://dasatech.in',
-            ],
-        ],
-    ],
-];
-
-$faqSchema = [];
-if ($prod && !empty($prod['faqs'])) {
-    foreach ($prod['faqs'] as $fq) {
-        $faqSchema[] = ['q' => $fq['q'], 'a' => $fq['a']];
-    }
-}
 
 include __DIR__ . '/../includes/header.php';
 
@@ -73,10 +33,8 @@ if ($productId === 'dasa-expenses' || $productId === 'expense-management'):
 elseif ($productId === 'pharmacy-erp'):
     include __DIR__ . '/../includes/products/pharmacy-erp-view.php';
 else:
-    if (!$prod) {
-        $prod = $PRODUCTS_DETAIL_CATALOG['factory-erp'];
-    }
     include __DIR__ . '/../includes/products/generic-product-view.php';
 endif;
 
 include __DIR__ . '/../includes/footer.php';
+?>
