@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --night: #0E0A12;
+  --cotton: #F3EEE6;
+  --maroon: #7A1F2B;
+  --build: #E8701A;
+  --automate: #D9A441;
+  --grow: #C9576A;
+}
+
+html {
+  background-color: var(--night);
+  color: var(--cotton);
+  font-family: 'Instrument Sans', sans-serif;
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--night);
+  color: var(--cotton);
+}
+
+.font-display-var {
+  font-family: 'Anybody', sans-serif;
+  font-variation-settings: 'wdth' var(--headline-wdth, 90);
+  transition: font-variation-settings 0.25s ease-out;
+}
+
+/* Accessible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #E8701A;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .font-display-var {
+    font-variation-settings: 'wdth' 100 !important;
+    transition: none !important;
+  }
+}
