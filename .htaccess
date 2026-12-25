@@ -10,8 +10,8 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Protect sensitive data and hidden directories
-RewriteRule ^data/ - [F,L]
+# Protect sensitive directories (app, resources, storage, data, .git)
+RewriteRule ^(app|resources|storage|data)/ - [F,L]
 RewriteRule ^\.git - [F,L]
 
 # Serve existing files and directories directly
