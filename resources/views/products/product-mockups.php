@@ -1,188 +1,308 @@
 <?php
 /**
- * Product-Specific Illustrative HTML/CSS Interface Previews (Fictional Sample Data Only)
+ * DASA TECH — Illustrative Product Interface Previews (HTML/CSS)
+ * Uses deterministic .pm-* layout classes from assets/css/product-experience.css.
  */
 function render_product_interface_preview(string $productId): void {
-    $previews = [
-        'home-automation' => [
-            'title' => 'SmartHome Room & Scene Controller',
-            'badge' => 'LOCAL GATEWAY • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Living Room', 'Evening Warm Scene • Lights 60% • Curtains Closed', 'ACTIVE'],
-                ['Master AC & Fan', '24°C Eco Cool • Ceiling Fan Speed 3', 'ON'],
-                ['Overhead Tank', 'Ultrasonic Level 85% • Pump Auto-Off', 'PROTECTED'],
-                ['Main Compound Gate', 'Closed & Locked • Security Armed', 'SECURED'],
-            ],
-        ],
-        'hospital-automation' => [
-            'title' => 'Clinical Ward & OT Environment Console',
-            'badge' => 'FACILITY MONITOR • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['OT Suite 01', 'Temp 20.5°C • RH 48% • Positive Pressure OK', 'NORMAL'],
-                ['Ward B — Bed 04', 'Nurse Call Pressed • Acknowledged by Duty Station', 'LOGGED'],
-                ['Medical Gas Manifold', 'O2 Line Pressure Normal • Backup Ready', 'OK'],
-                ['Pharmacy Fridge', 'Cold Chain 4.2°C • Continuous Log Active', 'OK'],
-            ],
-        ],
-        'office-automation' => [
-            'title' => 'Workplace Floor & Meeting Room Console',
-            'badge' => 'ENERGY & IAQ • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Boardroom Alpha', 'Presentation Scene • Projector & Dimming Active', 'OCCUPIED'],
-                ['Meeting Room 02', 'No Motion Detected • Auto-Cutoff Triggered', 'SAVING'],
-                ['Indoor Air Quality', 'CO2 580 ppm • Fresh Air Normal', 'GOOD'],
-                ['Floor 2 Lighting', 'Daylight Harvesting Active • Schedule 9AM–7PM', 'AUTO'],
-            ],
-        ],
-        'hotel-automation' => [
-            'title' => 'Hotel GRMS Room & Housekeeping Console',
-            'badge' => 'HOSPITALITY GRMS • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Room 204', 'Welcome Scene Active • Curtains Open • 23°C', 'OCCUPIED'],
-                ['Room 208', 'Corridor Status: Make Up Room (MUR)', 'HOUSEKEEPING'],
-                ['Room 301', 'Corridor Status: Do Not Disturb (DND)', 'PRIVACY'],
-                ['Room 305', 'Vacant > 15 min • HVAC Eco Setback Active', 'SAVING'],
-            ],
-        ],
-        'industrial-automation' => [
-            'title' => 'Plant Telemetry & Energy Monitoring Console',
-            'badge' => 'IIOT TELEMETRY • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Loom Line A (1–12)', 'Running • Current Load Normal • Shift A', 'RUNNING'],
-                ['Compressor Unit 02', 'kWh Metered • Pressure Nominal', 'ACTIVE'],
-                ['Borewell / Utility Pump', 'Flow Normal • No Phase Fault', 'OK'],
-                ['PLC / Modbus Gateway', 'Edge Buffer Synced • Heartbeat Online', 'ONLINE'],
-            ],
-        ],
-        'agri-automation' => [
-            'title' => 'Farm Zone Irrigation & Pump Telemetry',
-            'badge' => 'LORAWAN AGRI • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Block A — Drip Zone', 'Valve Open • Moisture 62% • Scheduled 30m', 'IRRIGATING'],
-                ['Block B — Orchard', 'Moisture 74% • Next Cycle Tomorrow 6:00 AM', 'STANDBY'],
-                ['Main Borewell Pump', '3-Phase Normal • Dry-Run Guard Armed', 'PROTECTED'],
-                ['LoRaWAN Gateway', 'Field Nodes Connected • Battery Solar OK', 'ONLINE'],
-            ],
-        ],
-        'cold-storage-automation' => [
-            'title' => 'Multi-Zone Cold Chamber Logger',
-            'badge' => 'COLD-CHAIN • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Freezer Chamber 01', 'Temp -18.4°C • Door Closed • Target -18°C', 'IN RANGE'],
-                ['Chiller Room 02', 'Temp +2.8°C • RH 82% • Logging 1m', 'IN RANGE'],
-                ['Loading Bay Door', 'Closed • Last Opened 14 mins ago', 'SECURED'],
-                ['Compressor Rack B', 'Circuit Power Normal • Zero Trips', 'ACTIVE'],
-            ],
-        ],
-        'dasa-expenses' => [
-            'title' => 'Project Financial & Milestone Tracker',
-            'badge' => 'LIVE SAAS PREVIEW • SAMPLE PROJECT',
-            'cards' => [
-                ['Quotation v2 (Approved)', 'Client Sign-Off Locked • Itemized Scope', 'APPROVED'],
-                ['Advance Split Receipt', 'Cash + UPI + Bank Posted to Project Ledger', 'RECEIVED'],
-                ['Site Expenses & Vendors', 'Categorized Material, Transport & Labour', 'TRACKED'],
-                ['Milestone 02 & Handover', 'Pending Balance Verified Before 6-Point Gate', 'ON TRACK'],
-            ],
-        ],
-        'pharmacy-erp' => [
-            'title' => 'Pharmacy Counter POS & Batch Expiry',
-            'badge' => 'LIVE PHARMACY POS • SAMPLE VIEW',
-            'cards' => [
-                ['Counter POS Billing', 'Barcode Scan → Prescription → 80mm Thermal Bill', 'FAST POS'],
-                ['FEFO Batch Control', 'Oldest Valid Batch Selected Automatically', 'ENFORCED'],
-                ['Near-Expiry Watchlist', 'Batches Expiring in 60 Days Flagged for Return', 'ALERT'],
-                ['Schedule H1 Register', 'Patient, Doctor & Batch Logged Automatically', 'RECORDED'],
-            ],
-        ],
-        'finance-accounting' => [
-            'title' => 'Double-Entry Ledger & Financial Statements',
-            'badge' => 'ACCOUNTING CORE • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Chart of Accounts', 'Assets, Liabilities, Income & Expense Groups', 'BALANCED'],
-                ['Receivables & Payables', '30 / 60 / 90+ Day Ageing Summary', 'TRACKED'],
-                ['Cash & Bank Books', 'Statement Matching & Categorized Expenses', 'RECONCILED'],
-                ['Trial Balance & P&L', 'Real-Time Fiscal Summary & GST Workbooks', 'READY'],
-            ],
-        ],
-        'factory-erp' => [
-            'title' => 'Textile Floor, Yarn Lot & NFC Bundle Console',
-            'badge' => 'TEXTILE ERP • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Yarn Lot Store', 'Cone Weight & Dye Lot Issued to Weaving', 'TRACED'],
-                ['NFC Bundle Station', 'Cutting → Stitching → Checking Scanned', 'LIVE WIP'],
-                ['Operator Piece-Rate', 'Auto-Calculated from Verified NFC Scans', 'ACCURATE'],
-                ['4-Point Fabric QC', 'Roll Tagging, Packing List & Dispatch Challan', 'READY'],
-            ],
-        ],
-        'warehouse-erp' => [
-            'title' => 'Warehouse 3D Bin & Dispatch Console',
-            'badge' => 'WMS HUB • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Inward GRN & PO Match', 'Barcode Verified Against Supplier PO', 'VERIFIED'],
-                ['Bin Put-Away (Aisle B)', 'Rack B-04 • Shelf 02 • Bin 11 Updated', 'LOCATED'],
-                ['Guided Order Picking', 'Shortest-Path Pick List on Handheld PDA', 'PICKING'],
-                ['Rolling Cycle Count', 'Zero-Downtime Bin Verification Active', 'ACCURATE'],
-            ],
-        ],
-        'ecommerce-engine' => [
-            'title' => 'Online Storefront & Order Fulfillment Console',
-            'badge' => 'COMMERCE ENGINE • ILLUSTRATIVE PREVIEW',
-            'cards' => [
-                ['Variant Catalogue', 'Size, Color, Offer Price & Stock Badge', 'SYNCED'],
-                ['UPI / Card Checkout', 'Coupon Applied → Webhook Payment Verified', 'SECURED'],
-                ['Stock Reservation', 'Inventory Held Atomically on Checkout', 'LOCKED'],
-                ['Dispatch & Tracking', 'Packed → Shipped → Customer Alert Sent', 'FULFILLED'],
-            ],
-        ],
-        'snapshare-social' => [
-            'title' => 'Studio CRM, Event QR & Proofing Gallery',
-            'badge' => 'SNAPFLOW STUDIO • SAMPLE VIEW',
-            'cards' => [
-                ['Client CRM & Contract', 'Event Package Signed • Advance Invoiced', 'BOOKED'],
-                ['Event QR Access', 'PIN-Protected Gallery • Guest Consent Active', 'LIVE'],
-                ['AI Photo Discovery', 'Consented Selfie Match Locates Guest Photos', 'INDEXED'],
-                ['Watermarked Proofing', 'Client Selects Album Favourites Before Release', 'PROTECTED'],
-            ],
-        ],
-        'school-erp' => [
-            'title' => 'Campus Administration, Fees & Attendance',
-            'badge' => 'EDUCORE CAMPUS • SAMPLE VIEW',
-            'cards' => [
-                ['Student & Parent SIS', 'Admission Profiles, Class & Route Linked', 'ACTIVE'],
-                ['Daily Attendance', 'Class Roll Marked • Parent SMS Alert Sent', 'UPDATED'],
-                ['Fee Billing & Receipts', 'Term & Bus Fees Collected • Receipt Printed', 'RECONCILED'],
-                ['Exams & Gradebooks', 'Subject Marks Entered • Report Cards Ready', 'PUBLISHED'],
-            ],
-        ],
-    ];
-
-    $pv = $previews[$productId] ?? $previews['dasa-expenses'];
-    ?>
-    <div class="rounded-3xl bg-[#141017] text-white border border-amber-500/25 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-[#1D1624] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span class="font-display font-bold text-sm sm:text-base text-white"><?= htmlspecialchars($pv['title']) ?></span>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-mono text-[10px] font-bold">
-          <?= htmlspecialchars($pv['badge']) ?>
-        </span>
-      </div>
-      <div class="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <?php foreach ($pv['cards'] as $c): ?>
-          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-sm text-white"><?= htmlspecialchars($c[0]) ?></span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold"><?= htmlspecialchars($c[2]) ?></span>
+    switch ($productId) {
+        case 'home-automation':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <div><strong>Nexomatic SmartHome Console</strong> <span style="opacity:0.65;">· Offline-First Local Hub</span></div>
+                <span class="pm-tag pm-tag--green">Local Gateway Online</span>
+              </div>
+              <div class="pm-grid-4">
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Living Room</strong><span class="pm-tag pm-tag--amber">Evening Scene</span></div>
+                  <div style="opacity:0.78;">Warm Lights 75% · Fan Spd 3</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Master AC</strong><span class="pm-tag pm-tag--sky">24°C IR Sync</span></div>
+                  <div style="opacity:0.78;">Eco Sleep Schedule: 10:30 PM</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Overhead Tank</strong><span class="pm-tag pm-tag--green">88% Full</span></div>
+                  <div style="opacity:0.78;">Pump Auto-Cutoff Armed</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Safety &amp; Gate</strong><span class="pm-tag pm-tag--green">All Clear</span></div>
+                  <div style="opacity:0.78;">Gas: 0 ppm · Gate Closed</div>
+                </div>
+              </div>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed"><?= htmlspecialchars($c[1]) ?></p>
-          </div>
-        <?php endforeach; ?>
-      </div>
-      <div class="px-6 py-3 bg-[#0E0A12] border-t border-white/10 text-[11px] font-mono text-slate-400 flex flex-wrap items-center justify-between gap-2">
-        <span>Illustrative Interface Preview — Built with DASA TECH Design System</span>
-        <a href="#product-enquiry" class="text-amber-300 hover:underline font-bold">Request Live Walkthrough →</a>
-      </div>
-    </div>
-    <?php
+            <?php
+            break;
+
+        case 'hospital-automation':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>Central Nurse &amp; Clinical Environment Console</strong>
+                <span class="pm-tag pm-tag--sky">Facility Monitoring Only</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>IP Nurse Call — Ward 2</strong><span class="pm-tag pm-tag--rose">Bed 204 Active</span></div>
+                  <div>00:18s elapsed · Duty Station Alerted</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>OT-1 Climate</strong><span class="pm-tag pm-tag--green">Within Range</span></div>
+                  <div>20.4°C · 48% RH · +15 Pa Pressure</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Medical Gas Manifold</strong><span class="pm-tag pm-tag--green">Normal</span></div>
+                  <div>O₂: 4.2 bar · Vacuum: -520 mmHg</div>
+                </div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'office-automation':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>Workplace Facility &amp; Energy Console</strong>
+                <span class="pm-tag pm-tag--green">Occupancy Auto-Cutoff On</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Boardroom A</strong><span class="pm-tag pm-tag--amber">Presentation Scene</span></div>
+                  <div>Lights 40% · Blinds Down · AC 23°C</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Workstation Bay 2</strong><span class="pm-tag pm-tag--sky">12/24 Occupied</span></div>
+                  <div>CO₂ 610 ppm · Fresh Air Balanced</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Floor 3 After-Hours</strong><span class="pm-tag pm-tag--green">Standby Saved</span></div>
+                  <div>Unoccupied bays powered down</div>
+                </div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'hotel-automation':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>GRMS Front-Desk &amp; Room Scene Console</strong>
+                <span class="pm-tag pm-tag--amber">42 Rooms Connected</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Suite 301</strong><span class="pm-tag pm-tag--green">Welcome Scene</span></div>
+                  <div>Occupied · AC 22°C · Curtains Open</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Room 302</strong><span class="pm-tag pm-tag--rose">DND Active</span></div>
+                  <div>Corridor DND LED On · Bell Muted</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Room 305</strong><span class="pm-tag pm-tag--sky">MUR Requested</span></div>
+                  <div>Housekeeping Task Dispatched</div>
+                </div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'industrial-automation':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>Plant Telemetry &amp; Energy Console</strong>
+                <span class="pm-tag pm-tag--green">PLC / Modbus Live</span>
+              </div>
+              <div class="pm-grid-4">
+                <div class="pm-box"><div style="opacity:0.65;">Loom Bank A</div><strong style="font-size:1.1rem;color:#34D399;">94.2% Run</strong></div>
+                <div class="pm-box"><div style="opacity:0.65;">Compressor 2</div><strong style="font-size:1.1rem;color:#FBBF24;">38.4 kW</strong></div>
+                <div class="pm-box"><div style="opacity:0.65;">Boiler Pressure</div><strong style="font-size:1.1rem;color:#38BDF8;">6.8 bar</strong></div>
+                <div class="pm-box"><div style="opacity:0.65;">Fault Alerts</div><strong style="font-size:1.1rem;color:#FB7185;">1 Bearing Temp</strong></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'agri-automation':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>AgriSmart Farm Zone &amp; Borewell Controller</strong>
+                <span class="pm-tag pm-tag--green">LoRaWAN Link Active</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Borewell Pump 1</strong><span class="pm-tag pm-tag--green">Running (415V)</span></div>
+                  <div>Dry-Run Guard Active · 3-Phase OK</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Drip Zone B</strong><span class="pm-tag pm-tag--sky">Moisture 44%</span></div>
+                  <div>Valve Open · 25 mins remaining</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-kv"><strong>Fertigation Tank</strong><span class="pm-tag pm-tag--amber">Scheduled 6 AM</span></div>
+                  <div>EC 1.4 mS/cm · Solar VFD Ready</div>
+                </div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'cold-storage-automation':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>Cold-Chain Chamber &amp; Compressor Monitor</strong>
+                <span class="pm-tag pm-tag--green">Audit Log Recording</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><div style="opacity:0.65;">Deep Freeze Chamber 1</div><strong style="font-size:1.15rem;color:#38BDF8;">-18.4°C</strong><div>Door Closed · 0 Alerts</div></div>
+                <div class="pm-box"><div style="opacity:0.65;">Chiller Bay 2</div><strong style="font-size:1.15rem;color:#34D399;">+3.2°C</strong><div>62% RH · Defrost Complete</div></div>
+                <div class="pm-box"><div style="opacity:0.65;">Compressor Rack</div><strong style="font-size:1.15rem;color:#FBBF24;">24.1 kW</strong><div>Head Pressure Normal</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'dasa-expenses':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>DASA EXPENCES — Project FinOps Ledger</strong>
+                <span class="pm-tag pm-tag--green">Live SaaS Platform</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><div>Quotation Value</div><strong style="font-size:1.1rem;">₹12,40,000</strong><div style="opacity:0.7;">Rev v3 Approved</div></div>
+                <div class="pm-box"><div>Site Expenses Logged</div><strong style="font-size:1.1rem;color:#B45309;">₹7,85,400</strong><div style="opacity:0.7;">Vendor + Labour + Material</div></div>
+                <div class="pm-box"><div>Net Project Margin</div><strong style="font-size:1.1rem;color:#047857;">₹4,54,600</strong><div style="opacity:0.7;">Milestone 2 Settled</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'pharmacy-erp':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>PharmaPulse — Fast Counter POS &amp; Batch Stock</strong>
+                <span class="pm-tag pm-tag--green">Live Retail ERP</span>
+              </div>
+              <div class="pm-grid-2">
+                <div class="pm-box">
+                  <strong>Active Counter Bill #INV-4092</strong>
+                  <div class="pm-kv"><span>Paracetamol 650mg (Batch B41 · Exp 08/27)</span><strong>₹42.00</strong></div>
+                  <div class="pm-kv"><span>Azithromycin 500mg (FIFO Strip)</span><strong>₹118.50</strong></div>
+                  <div class="pm-kv" style="border-top:1px solid rgba(20,16,23,0.1);margin-top:0.35rem;padding-top:0.45rem;"><strong>Total Payable</strong><strong style="color:#047857;">₹160.50</strong></div>
+                </div>
+                <div class="pm-box">
+                  <strong>Expiry &amp; Reorder Watch</strong>
+                  <div class="pm-kv"><span>Near-Expiry (&lt;60 days)</span><span class="pm-tag pm-tag--rose">6 Batches</span></div>
+                  <div class="pm-kv"><span>Low Stock Reorder Queue</span><span class="pm-tag pm-tag--amber">14 SKUs</span></div>
+                </div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'finance-accounting':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>DASA LedgerFlow — Double-Entry &amp; GST Workspace</strong>
+                <span class="pm-tag pm-tag--sky">Finance Suite</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><div>Receivables (&gt;30 Days)</div><strong style="font-size:1.1rem;color:#BE123C;">₹3,42,000</strong></div>
+                <div class="pm-box"><div>Bank Statement Sync</div><strong style="font-size:1.1rem;color:#047857;">98.5% Matched</strong></div>
+                <div class="pm-box"><div>GST Summary (GSTR-1/3B)</div><strong style="font-size:1.1rem;color:#0369A1;">Ready for Review</strong></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'factory-erp':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>IoT Textile ERP — Loom Floor &amp; Yarn Lot Traceability</strong>
+                <span class="pm-tag pm-tag--amber">NFC + PLC Telemetry</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><div class="pm-kv"><strong>Yarn Lot #YL-882</strong><span class="pm-tag pm-tag--green">Allocated</span></div><div>40s Combed Cotton · 1,250 kg</div></div>
+                <div class="pm-box"><div class="pm-kv"><strong>NFC Bundle #BN-194</strong><span class="pm-tag pm-tag--sky">Stitching</span></div><div>Operator Tap Verified · 120 pcs</div></div>
+                <div class="pm-box"><div class="pm-kv"><strong>Shift A Output</strong><span class="pm-tag pm-tag--amber">91.4% Target</span></div><div>4,820 meters woven</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'warehouse-erp':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>DASA WMS Hub — Bin Map &amp; PDA Picking</strong>
+                <span class="pm-tag pm-tag--sky">Multi-Godown Sync</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><strong>Bin A-04-R2</strong><div>1,420 units · Barcode Verified</div></div>
+                <div class="pm-box"><strong>Wave Pick #WP-77</strong><div>18/20 lines picked · PDA #03</div></div>
+                <div class="pm-box"><strong>Dispatch Dock 2</strong><div>E-Way Bill &amp; Packing Slip Ready</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'ecommerce-engine':
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>DASA CommerceEngine — Storefront &amp; Order Hub</strong>
+                <span class="pm-tag pm-tag--green">D2C + B2B Catalog</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><strong>Today's Orders</strong><div style="font-size:1.1rem;font-weight:800;">64 Paid</div><div>UPI + Card Settlement Synced</div></div>
+                <div class="pm-box"><strong>Live Inventory</strong><div style="font-size:1.1rem;font-weight:800;">412 SKUs</div><div>Low-stock variants auto-hidden</div></div>
+                <div class="pm-box"><strong>Courier Dispatch</strong><div style="font-size:1.1rem;font-weight:800;">AWB Synced</div><div>WhatsApp tracking active</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'snapshare-social':
+            ?>
+            <div class="pm-shell pm-shell--dark">
+              <div class="pm-top">
+                <strong>DASA SnapFlow Studio AI — Event Gallery &amp; Face Match</strong>
+                <span class="pm-tag pm-tag--amber">QR Guest Selfies</span>
+              </div>
+              <div class="pm-grid-3">
+                <div class="pm-box"><strong>Event Album #WED-209</strong><div>2,480 RAW/JPG indexed</div></div>
+                <div class="pm-box"><strong>Guest QR Selfie Lookup</strong><div>18 matched photos in &lt;2s</div></div>
+                <div class="pm-box"><strong>Studio Watermark</strong><div>Branded HD downloads active</div></div>
+              </div>
+            </div>
+            <?php
+            break;
+
+        case 'school-erp':
+        default:
+            ?>
+            <div class="pm-shell pm-shell--light">
+              <div class="pm-top">
+                <strong>DASA EduCore — Campus Administration Console</strong>
+                <span class="pm-tag pm-tag--green">Live Campus ERP</span>
+              </div>
+              <div class="pm-grid-4">
+                <div class="pm-box"><div>Attendance Today</div><strong style="font-size:1.1rem;color:#047857;">96.4%</strong></div>
+                <div class="pm-box"><div>Fee Receipts</div><strong style="font-size:1.1rem;">₹2,18,500</strong></div>
+                <div class="pm-box"><div>Bus Routes</div><strong style="font-size:1.1rem;color:#0369A1;">14 Active</strong></div>
+                <div class="pm-box"><div>Term Exams</div><strong style="font-size:1.1rem;color:#B45309;">Marks Published</strong></div>
+              </div>
+            </div>
+            <?php
+            break;
+    }
 }
