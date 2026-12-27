@@ -1,40 +1,77 @@
 <?php
+/**
+ * DASA TECH — Unified Product Detail Page Controller
+ * Serves complete, product-specific enterprise presentations for all 15 /products/<slug> routes.
+ */
 $productId = $productId ?? 'dasa-expenses';
 
-$PRODUCT_CATALOG = [
-    'dasa-expenses' => ['name' => 'DASA EXPENCES SaaS', 'category' => 'Project Financial Management & FinOps', 'liveUrl' => 'https://expense.dasatech.in'],
-    'expense-management' => ['name' => 'DASA EXPENCES SaaS', 'category' => 'Project Financial Management & FinOps', 'liveUrl' => 'https://expense.dasatech.in'],
-    'pharmacy-erp' => ['name' => 'DASA Pharmacy ERP (PharmaPulse)', 'category' => 'Healthcare & Pharma', 'liveUrl' => 'https://pharmacy.dasatech.in/'],
-    'finance-accounting' => ['name' => 'DASA LedgerFlow & GST Finance', 'category' => 'Finance & Accounting'],
-    'factory-erp' => ['name' => 'IoT Textile ERP', 'category' => 'Textile & Garment IoT'],
-    'warehouse-erp' => ['name' => 'DASA WMS Hub', 'category' => 'Logistics & Supply Chain'],
-    'ecommerce-engine' => ['name' => 'DASA CommerceEngine', 'category' => 'E-Commerce & Retail'],
-    'snapshare-social' => ['name' => 'DASA SnapFlow Studio AI', 'category' => 'Creative Media & AI Studio'],
-    'school-erp' => ['name' => 'DASA EduCore Campus ERP', 'category' => 'Education & Academics'],
-    'iot-telemetry' => ['name' => 'DASA EdgeMesh IoT', 'category' => 'Smart Automation Solutions'],
-    'home-automation' => ['name' => 'DASA SmartHome Automation', 'category' => 'Smart Automation Solutions'],
-    'hospital-automation' => ['name' => 'DASA Hospital & Clinical Automation', 'category' => 'Smart Automation Solutions'],
-    'office-automation' => ['name' => 'DASA Office & Workplace Automation', 'category' => 'Smart Automation Solutions'],
-    'hotel-automation' => ['name' => 'DASA Hotel Automation (GRMS)', 'category' => 'Smart Automation Solutions'],
-    'industrial-automation' => ['name' => 'DASA Industrial Automation & Plant Telemetry', 'category' => 'Smart Automation Solutions'],
-    'agri-automation' => ['name' => 'DASA AgriSmart Automation', 'category' => 'Smart Automation Solutions'],
-    'cold-storage-automation' => ['name' => 'DASA Cold Storage & Refrigeration Automation', 'category' => 'Smart Automation Solutions'],
+$aliases = [
+    'expense-management' => 'dasa-expenses',
+    'iot-telemetry' => 'industrial-automation',
+];
+if (isset($aliases[$productId])) {
+    $productId = $aliases[$productId];
+}
+
+$PD_ALL = require __DIR__ . '/../../../app/data/product_details/all.php';
+$pd = $PD_ALL[$productId] ?? $PD_ALL['dasa-expenses'];
+
+$pageTitle = $pd['seo_title'] ?? ($pd['name'] . ' | DASA TECH Software Solutions');
+$pageDescription = $pd['seo_desc'] ?? $pd['hero_desc'];
+$canonicalPath = '/products/' . $pd['id'];
+if (!empty($pd['img']) && strpos($pd['img'], 'http') !== 0) {
+    $ogImage = 'https://dasatech.in' . $pd['img'];
+}
+
+$baseUrl = 'https://dasatech.in';
+$schemas = [
+    [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $baseUrl . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Products', 'item' => $baseUrl . '/products'],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $pd['name'], 'item' => $baseUrl . $canonicalPath],
+        ],
+    ],
+    [
+        '@context' => 'https://schema.org',
+        '@type' => 'SoftwareApplication',
+        'name' => $pd['name'],
+        'applicationCategory' => $pd['category'],
+        'operatingSystem' => 'Web, Cloud, Android, iOS, Embedded IoT',
+        'description' => $pageDescription,
+        'url' => $baseUrl . $canonicalPath,
+        'provider' => [
+            '@type' => 'Organization',
+            'name' => 'DASA TECH Software Solutions',
+            'url' => $baseUrl,
+        ],
+    ],
 ];
 
-$productInfo = $PRODUCT_CATALOG[$productId] ?? $PRODUCT_CATALOG['dasa-expenses'];
-$pageTitle = $productInfo['name'] . ' | DASA TECH Software Solutions';
-$pageDescription = 'Discover ' . $productInfo['name'] . ' (' . $productInfo['category'] . ') by DASA TECH. Enterprise-grade software engineering, custom ERP platforms, and industrial automation designed for scale.';
-$canonicalPath = '/products/' . $productId;
+if (!empty($pd['faqs'])) {
+    $faqEntities = [];
+    foreach ($pd['faqs'] as $f) {
+        $faqEntities[] = [
+            '@type' => 'Question',
+            'name' => $f['q'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $f['a'],
+            ],
+        ];
+    }
+    $schemas[] = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqEntities,
+    ];
+}
+
+$schemaJson = json_encode($schemas, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
 include __DIR__ . '/../../layouts/header.php';
-
-if ($productId === 'dasa-expenses' || $productId === 'expense-management'):
-    include __DIR__ . '/../products/dasa-expenses-view.php';
-elseif ($productId === 'pharmacy-erp'):
-    include __DIR__ . '/../products/pharmacy-erp-view.php';
-else:
-    include __DIR__ . '/../products/generic-product-view.php';
-endif;
-
+include __DIR__ . '/../products/product-experience.php';
 include __DIR__ . '/../../layouts/footer.php';
 ?>
