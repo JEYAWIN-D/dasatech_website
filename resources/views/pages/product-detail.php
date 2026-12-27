@@ -15,6 +15,7 @@ if (isset($aliases[$productId])) {
 
 $PD_ALL = require __DIR__ . '/../../../app/data/product_details/all.php';
 $isTexnex = ($productId === 'factory-erp');
+$isExpenses = ($productId === 'dasa-expenses');
 if ($isTexnex) {
     $txMeta = require __DIR__ . '/../../../app/data/product_details/texnex_erp.php';
     $pd = [
@@ -26,6 +27,18 @@ if ($isTexnex) {
         'hero_desc' => $txMeta['seo_desc'],
         'img' => $txMeta['hero_img'],
         'faqs' => $txMeta['faqs'],
+    ];
+} elseif ($isExpenses) {
+    $deMeta = require __DIR__ . '/../../../app/data/product_details/dasa_expenses_full.php';
+    $pd = [
+        'id' => 'dasa-expenses',
+        'name' => $deMeta['name'],
+        'category' => $deMeta['category'],
+        'seo_title' => $deMeta['seo_title'],
+        'seo_desc' => $deMeta['seo_desc'],
+        'hero_desc' => $deMeta['seo_desc'],
+        'img' => $deMeta['hero_img'],
+        'faqs' => $deMeta['faqs'],
     ];
 } else {
     $pd = $PD_ALL[$productId] ?? $PD_ALL['dasa-expenses'];
@@ -89,6 +102,8 @@ $schemaJson = json_encode($schemas, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNIC
 include __DIR__ . '/../../layouts/header.php';
 if ($isTexnex) {
     include __DIR__ . '/../products/layouts/layout-texnex-erp.php';
+} elseif ($isExpenses) {
+    include __DIR__ . '/../products/layouts/layout-dasa-expenses.php';
 } else {
     include __DIR__ . '/../products/product-experience.php';
 }
