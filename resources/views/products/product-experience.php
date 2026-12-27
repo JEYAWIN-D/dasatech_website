@@ -31,7 +31,7 @@ $layoutMap = [
 ];
 $layoutFile = $layoutMap[$pd['id']] ?? 'layout-enterprise-saas.php';
 ?>
-<link rel="stylesheet" href="/assets/css/product-experience.css?v=20261227b" />
+<link rel="stylesheet" href="/assets/css/product-experience.css?v=20261227c" />
 
 <div class="pe-root">
   <?php include __DIR__ . '/layouts/' . $layoutFile; ?>

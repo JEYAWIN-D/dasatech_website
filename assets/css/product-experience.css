@@ -231,6 +231,16 @@
   line-height: 1.12;
   letter-spacing: -0.025em;
   font-size: clamp(1.85rem, 4vw, 3.1rem);
+  color: #141017;
+}
+.pe-hero--dark .pe-h1,
+.pe-hero--dark h1,
+.pe-hero--dark h2,
+.pe-hero--dark h3,
+.pe-section--dark .pe-h2,
+.pe-section--dark h2,
+.pe-section--dark h3 {
+  color: #FAF7F2 !important;
 }
 .pe-hero-desc {
   margin: 1.15rem 0 0;
