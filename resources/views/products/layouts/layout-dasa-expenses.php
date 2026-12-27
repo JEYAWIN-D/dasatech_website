@@ -77,9 +77,16 @@ $de = $deMeta ?? require __DIR__ . '/../../../../app/data/product_details/dasa_e
   <!-- SECTION 2 — THE BUSINESS PROBLEM -->
   <section class="de-sec de-sec--white">
     <div class="de-container">
-      <span class="de-tag">Why Scattered Tools Fail</span>
-      <h2 class="de-h2">Your Business Finances Shouldn't Be Scattered Across Multiple Tools.</h2>
-      <p class="de-lead">From lead capture to quotation, project execution, invoicing, payment collection, expense tracking, treasury management, and final project handover—manage your entire financial lifecycle in one connected platform.</p>
+      <div class="de-g2" style="align-items:center;margin-bottom:2rem;">
+        <div>
+          <span class="de-tag">Why Scattered Tools Fail</span>
+          <h2 class="de-h2">Your Business Finances Shouldn't Be Scattered Across Multiple Tools.</h2>
+          <p class="de-lead">From lead capture to quotation, project execution, invoicing, payment collection, expense tracking, treasury management, and final project handover—manage your entire financial lifecycle in one connected platform.</p>
+        </div>
+        <div style="border-radius:1rem;padding:0.45rem;background:#FAF7F2;border:1px solid rgba(20,16,23,0.12);box-shadow:0 18px 38px -22px rgba(20,16,23,0.2);">
+          <img src="/assets/img/services/crm-automation.jpg" alt="DASA EXPENCES centralized CRM, quotation, and project finance workflow" style="display:block;width:100%;height:240px;object-fit:cover;border-radius:0.75rem;" loading="lazy">
+        </div>
+      </div>
 
       <div class="de-g2" style="margin-top:2rem;">
         <?php foreach ($de['problems'] as $idx => $pr): ?>
@@ -231,9 +238,16 @@ $de = $deMeta ?? require __DIR__ . '/../../../../app/data/product_details/dasa_e
   <!-- SECTION 8 — TREASURY MANAGEMENT -->
   <section class="de-sec de-sec--white">
     <div class="de-container">
-      <span class="de-tag">Treasury &amp; Account Visibility</span>
-      <h2 class="de-h2">Know Where Every Rupee Is Held.</h2>
-      <p class="de-lead">Maintain centralized visibility over recorded Cash-in-Hand, UPI accounts, Bank account balances, and internal fund transfers. <em>(Treasury balances reflect recorded ledger entries and transfers rather than direct live bank API sync.)</em></p>
+      <div class="de-g2" style="align-items:center;">
+        <div>
+          <span class="de-tag">Treasury &amp; Account Visibility</span>
+          <h2 class="de-h2">Know Where Every Rupee Is Held.</h2>
+          <p class="de-lead">Maintain centralized visibility over recorded Cash-in-Hand, UPI accounts, Bank account balances, and internal fund transfers. <em>(Treasury balances reflect recorded ledger entries and transfers rather than direct live bank API sync.)</em></p>
+        </div>
+        <div style="border-radius:1rem;padding:0.45rem;background:#FAF7F2;border:1px solid rgba(20,16,23,0.12);box-shadow:0 18px 38px -22px rgba(20,16,23,0.2);">
+          <img src="/assets/img/services/business-automation.jpg" alt="DASA EXPENCES treasury accounts, UPI, cash, and bank balance tracking" style="display:block;width:100%;height:220px;object-fit:cover;border-radius:0.75rem;" loading="lazy">
+        </div>
+      </div>
 
       <div class="de-g4" style="margin-top:1.75rem;">
         <div class="de-card"><div style="font-size:0.75rem;">Cash in Hand</div><strong style="font-size:1.3rem;">₹1,18,400</strong><div style="font-size:0.74rem;color:#047857;">Opening: ₹98,400</div></div>
