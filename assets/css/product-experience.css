@@ -1008,3 +1008,201 @@
 .pm-shell--light .pm-tag--rose { color: #BE123C; }
 .pm-tag--sky { background: rgba(14, 165, 233, 0.18); color: #38BDF8; }
 .pm-shell--light .pm-tag--sky { color: #0369A1; }
+
+/* ==========================================================================
+   5-ARCHITECTURE BESPOKE PRODUCT LAYOUTS & REALISTIC UI MOCKUPS
+   ========================================================================== */
+
+/* Bento & Alternating Feature Bands */
+.pe-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .pe-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .pe-bento-7 { grid-column: span 7 / span 7; }
+  .pe-bento-5 { grid-column: span 5 / span 5; }
+  .pe-bento-6 { grid-column: span 6 / span 6; }
+  .pe-bento-4 { grid-column: span 4 / span 4; }
+  .pe-bento-8 { grid-column: span 8 / span 8; }
+}
+
+.pe-split-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .pe-split-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+/* Protocol / Pipeline Flow Diagram */
+.pe-pipeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+@media (min-width: 768px) {
+  .pe-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .pe-pipeline {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.pe-pipe-node {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+}
+.pe-pipe-node--light {
+  border-color: rgba(20, 16, 23, 0.12);
+  background: #FFFFFF;
+}
+.pe-pipe-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(245, 158, 11, 0.16);
+  color: #FBBF24;
+  margin-bottom: 0.65rem;
+}
+.pe-pipe-node--light .pe-pipe-step {
+  color: #B45309;
+}
+
+/* Interactive Scene / Switch Pills */
+.pe-scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.pe-scene-pill {
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(20, 16, 23, 0.16);
+  background: #FFFFFF;
+  color: #141017;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.pe-scene-pill.is-active {
+  background: #141017;
+  color: #FAF7F2;
+  border-color: #141017;
+}
+
+/* Realistic Mockup Tables & App Chrome */
+.pm-app-frame {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .pm-app-frame {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
+.pm-sidebar {
+  border-radius: 0.65rem;
+  padding: 0.75rem;
+  background: rgba(20, 16, 23, 0.04);
+  border: 1px solid rgba(20, 16, 23, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pm-shell--dark .pm-sidebar {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.pm-nav-item {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.pm-nav-item.is-active {
+  background: linear-gradient(135deg, #F59E0B, #EA580C);
+  color: #FFFFFF;
+  opacity: 1;
+}
+.pm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.pm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  text-align: left;
+  min-width: 440px;
+}
+.pm-table th {
+  padding: 0.55rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(148, 163, 184, 0.12);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+.pm-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+.pm-table tr:last-child td {
+  border-bottom: none;
+}
+.pm-switch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+.pm-switch-btn.is-on {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.16);
+}
+.pm-shell--light .pm-switch-btn {
+  background: #FFFFFF;
+  border-color: rgba(20, 16, 23, 0.12);
+}
+.pm-shell--light .pm-switch-btn.is-on {
+  border-color: #EA580C;
+  background: rgba(245, 158, 11, 0.12);
+}
