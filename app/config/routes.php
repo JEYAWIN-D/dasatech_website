@@ -14,6 +14,7 @@ return [
         '/services'                             => 'resources/views/pages/services.php',
         '/services/laboratory-management-system' => 'resources/views/pages/laboratory-management-system.php',
         '/products'                             => 'resources/views/pages/products.php',
+        '/products/restopos'                    => 'resources/views/pages/restopos.php',
         '/products/erp'                         => 'resources/views/pages/erp.php',
         '/erp-development'                      => 'resources/views/pages/erp.php',
         '/products/iot'                         => 'resources/views/pages/iot.php',

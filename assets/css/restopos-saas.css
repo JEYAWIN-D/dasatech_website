@@ -1,0 +1,69 @@
+/* RestoPOS — Scoped Enterprise Restaurant SaaS Design System */
+.restopos-saas {
+  --rp-navy: #0B162C;
+  --rp-navy-light: #132342;
+  --rp-orange: #EA580C;
+  --rp-orange-bright: #F97316;
+  --rp-teal: #0D9488;
+  --rp-slate: #475569;
+  --rp-bg: #F8FAFC;
+  --rp-border: #E2E8F0;
+  background-color: var(--rp-bg);
+  color: var(--rp-navy);
+}
+
+.restopos-saas .bg-\[\#0B162C\] { background-color: #0B162C; }
+.restopos-saas .bg-\[\#132342\] { background-color: #132342; }
+.restopos-saas .bg-\[\#070F1F\] { background-color: #070F1F; }
+.restopos-saas .bg-\[\#F8FAFC\] { background-color: #F8FAFC; }
+.restopos-saas .bg-\[\#FFF7ED\] { background-color: #FFF7ED; }
+.restopos-saas .bg-\[\#F0FDFA\] { background-color: #F0FDFA; }
+.restopos-saas .text-\[\#0B162C\] { color: #0B162C; }
+.restopos-saas .text-\[\#EA580C\] { color: #EA580C; }
+.restopos-saas .text-\[\#F97316\] { color: #F97316; }
+.restopos-saas .text-\[\#0D9488\] { color: #0D9488; }
+.restopos-saas .text-\[\#475569\] { color: #475569; }
+.restopos-saas .border-\[\#E2E8F0\] { border-color: #E2E8F0; }
+.restopos-saas .border-\[\#FED7AA\] { border-color: #FED7AA; }
+.restopos-saas .border-\[\#99F6E4\] { border-color: #99F6E4; }
+.restopos-saas .border-\[\#EA580C\] { border-color: #EA580C; }
+.restopos-saas .border-\[\#F97316\]\/30 { border-color: rgba(249, 115, 22, 0.3); }
+.restopos-saas .bg-\[\#F97316\]\/15 { background-color: rgba(249, 115, 22, 0.15); }
+.restopos-saas .hover\:border-\[\#EA580C\]:hover { border-color: #EA580C; }
+.restopos-saas .focus\:border-\[\#EA580C\]:focus { border-color: #EA580C; }
+.restopos-saas .aspect-\[16\/9\] { aspect-ratio: 16 / 9; }
+.restopos-saas .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
+
+.rp-btn-primary {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px -8px rgba(234, 88, 12, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rp-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -8px rgba(234, 88, 12, 0.55);
+}
+
+.rp-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.rp-card:hover {
+  border-color: rgba(234, 88, 12, 0.45);
+  box-shadow: 0 16px 34px -16px rgba(11, 22, 44, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-btn-primary,
+  .rp-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .restopos-saas .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .restopos-saas .lg\:col-span-8 { grid-column: span 8 / span 8; }
+}

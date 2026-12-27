@@ -123,6 +123,18 @@ $PRODUCTS_CATALOG = [
         'ctaText' => 'Explore LIMS Architecture',
     ],
     [
+        'id' => 'restopos',
+        'categoryGroup' => 'Business Operations Suites',
+        'category' => 'RESTAURANT POS & ERP',
+        'name' => 'DASA RestoPOS',
+        'headline' => 'Touchscreen Restaurant Billing, Kitchen Tokens & Cash & Bank Reconciliation',
+        'summary' => 'Complete restaurant daily operations suite unifying Tamil/English touchscreen POS, kitchen tokens, parcel & catering orders, expenses, staff wages, and shift Cash & Bank reconciliation.',
+        'tags' => ['Touchscreen POS', 'Kitchen Tokens', 'Cash & Bank Ledger'],
+        'img' => '/assets/img/restopos/hero-pos.jpg',
+        'link' => '/products/restopos',
+        'ctaText' => 'Explore RestoPOS',
+    ],
+    [
         'id' => 'finance-accounting',
         'categoryGroup' => 'Business Operations Suites',
         'category' => 'FINANCE & ACCOUNTING',
