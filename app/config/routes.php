@@ -12,6 +12,7 @@ return [
         '/'                                     => 'resources/views/pages/home.php',
         '/about'                                => 'resources/views/pages/about.php',
         '/services'                             => 'resources/views/pages/services.php',
+        '/services/laboratory-management-system' => 'resources/views/pages/laboratory-management-system.php',
         '/products'                             => 'resources/views/pages/products.php',
         '/products/erp'                         => 'resources/views/pages/erp.php',
         '/erp-development'                      => 'resources/views/pages/erp.php',

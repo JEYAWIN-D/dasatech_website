@@ -111,6 +111,18 @@ $PRODUCTS_CATALOG = [
         'ctaText' => 'Launch Live Pharmacy ERP',
     ],
     [
+        'id' => 'laboratory-management-system',
+        'categoryGroup' => 'Business Operations Suites',
+        'category' => 'HEALTHCARE & DIAGNOSTICS LIMS',
+        'name' => 'DASA LIMS (Laboratory Management System)',
+        'headline' => 'End-to-End Diagnostic Lab ERP — Dwaragaa Sai Diagnostics, Tirupur',
+        'summary' => 'Connected LIMS unifying patient registration, Code128 barcode sample tracking, ASTM/HL7 analyzer integration, pathologist validation, bilingual QR reports, Westgard QC & reagent inventory.',
+        'tags' => ['ASTM / HL7 Analyzers', 'Bilingual QR Reports', 'Westgard QC & FEFO'],
+        'img' => '/assets/img/lims/hero-lab.jpg',
+        'link' => '/services/laboratory-management-system',
+        'ctaText' => 'Explore LIMS Architecture',
+    ],
+    [
         'id' => 'finance-accounting',
         'categoryGroup' => 'Business Operations Suites',
         'category' => 'FINANCE & ACCOUNTING',

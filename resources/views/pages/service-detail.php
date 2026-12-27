@@ -14,7 +14,7 @@ $layoutMap = [
 $layoutSlug = $layoutMap[$srv['id']] ?? $srv['id'];
 $layoutFile = __DIR__ . '/../services/layouts/' . $layoutSlug . '.php';
 if (!is_file($layoutFile)) {
-    $layoutFile = __DIR__ . '/../includes/services/layouts/software-development.php';
+    $layoutFile = __DIR__ . '/../services/layouts/software-development.php';
 }
 
 $pageTitle = $srv['seo_title'] ?? ($srv['title'] . ' | DASA TECH Software Solutions');

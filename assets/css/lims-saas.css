@@ -1,0 +1,81 @@
+/* DASA TECH Healthcare & LIMS SaaS Scoped Design System */
+.lims-saas {
+  --lims-navy: #0B192C;
+  --lims-deep: #071222;
+  --lims-blue: #1D4ED8;
+  --lims-teal: #0D9488;
+  --lims-cyan: #06B6D4;
+  --lims-ice: #F4F8FB;
+  --lims-border: #DCE6F2;
+  --lims-slate: #475569;
+  background-color: var(--lims-ice);
+  color: var(--lims-navy);
+}
+
+.lims-saas .bg-\[\#0B192C\] { background-color: #0B192C; }
+.lims-saas .bg-\[\#071222\] { background-color: #071222; }
+.lims-saas .bg-\[\#112540\] { background-color: #112540; }
+.lims-saas .bg-\[\#F4F8FB\] { background-color: #F4F8FB; }
+.lims-saas .bg-\[\#E0F2FE\] { background-color: #E0F2FE; }
+.lims-saas .bg-\[\#CCFBF1\] { background-color: #CCFBF1; }
+.lims-saas .text-\[\#0B192C\] { color: #0B192C; }
+.lims-saas .text-\[\#0D9488\] { color: #0D9488; }
+.lims-saas .text-\[\#06B6D4\] { color: #06B6D4; }
+.lims-saas .text-\[\#1D4ED8\] { color: #1D4ED8; }
+.lims-saas .text-\[\#475569\] { color: #475569; }
+.lims-saas .border-\[\#DCE6F2\] { border-color: #DCE6F2; }
+.lims-saas .border-\[\#06B6D4\]\/30 { border-color: rgba(6, 182, 212, 0.3); }
+.lims-saas .border-\[\#0D9488\]\/30 { border-color: rgba(13, 148, 136, 0.3); }
+.lims-saas .bg-\[\#06B6D4\]\/15 { background-color: rgba(6, 182, 212, 0.15); }
+.lims-saas .bg-\[\#0D9488\] { background-color: #0D9488; }
+.lims-saas .hover\:bg-\[\#0D9488\]:hover { background-color: #0D9488; }
+.lims-saas .hover\:border-\[\#0D9488\]:hover { border-color: #0D9488; }
+.lims-saas .focus\:border-\[\#0D9488\]:focus { border-color: #0D9488; }
+
+.lims-btn-primary {
+  background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lims-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -8px rgba(13, 148, 136, 0.55);
+}
+
+.lims-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE6F2;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.lims-card:hover {
+  border-color: rgba(13, 148, 136, 0.55);
+  box-shadow: 0 16px 36px -16px rgba(11, 25, 44, 0.14);
+}
+
+.lims-saas .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
+.lims-saas .aspect-\[16\/9\] { aspect-ratio: 16 / 9; }
+
+@keyframes limsPulseLine {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.lims-flow-dot {
+  animation: limsPulseLine 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lims-btn-primary,
+  .lims-card,
+  .lims-flow-dot {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lims-saas .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .lims-saas .lg\:col-span-8 { grid-column: span 8 / span 8; }
+  .lims-saas .lg\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
