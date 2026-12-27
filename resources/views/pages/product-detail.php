@@ -16,6 +16,7 @@ if (isset($aliases[$productId])) {
 $PD_ALL = require __DIR__ . '/../../../app/data/product_details/all.php';
 $isTexnex = ($productId === 'factory-erp');
 $isExpenses = ($productId === 'dasa-expenses');
+$isPharmacy = ($productId === 'pharmacy-erp');
 if ($isTexnex) {
     $txMeta = require __DIR__ . '/../../../app/data/product_details/texnex_erp.php';
     $pd = [
@@ -39,6 +40,18 @@ if ($isTexnex) {
         'hero_desc' => $deMeta['seo_desc'],
         'img' => $deMeta['hero_img'],
         'faqs' => $deMeta['faqs'],
+    ];
+} elseif ($isPharmacy) {
+    $phMeta = require __DIR__ . '/../../../app/data/product_details/pharmacy_erp_full.php';
+    $pd = [
+        'id' => 'pharmacy-erp',
+        'name' => $phMeta['name'],
+        'category' => $phMeta['category'],
+        'seo_title' => $phMeta['seo_title'],
+        'seo_desc' => $phMeta['seo_desc'],
+        'hero_desc' => $phMeta['seo_desc'],
+        'img' => $phMeta['hero_img'],
+        'faqs' => [],
     ];
 } else {
     $pd = $PD_ALL[$productId] ?? $PD_ALL['dasa-expenses'];
@@ -104,6 +117,8 @@ if ($isTexnex) {
     include __DIR__ . '/../products/layouts/layout-texnex-erp.php';
 } elseif ($isExpenses) {
     include __DIR__ . '/../products/layouts/layout-dasa-expenses.php';
+} elseif ($isPharmacy) {
+    include __DIR__ . '/../products/layouts/layout-pharmacy-erp.php';
 } else {
     include __DIR__ . '/../products/product-experience.php';
 }
