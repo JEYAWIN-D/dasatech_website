@@ -5,7 +5,7 @@
  */
 $tx = $txMeta ?? require __DIR__ . '/../../../../app/data/product_details/texnex_erp.php';
 ?>
-<link rel="stylesheet" href="/assets/css/texnex-erp.css?v=20261227" />
+<link rel="stylesheet" href="/assets/css/texnex-erp.css?v=20261227b" />
 
 <div class="tx-root">
   <!-- 4. HERO SECTION — THE CONNECTED GARMENT FACTORY -->

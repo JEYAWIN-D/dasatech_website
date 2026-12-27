@@ -226,10 +226,12 @@
   background: #FFFFFF;
 }
 .tx-sec--white .tx-card { background: #FAF7F2; }
-.tx-card--dark {
-  background: rgba(255,255,255,0.05);
-  border-color: rgba(255,255,255,0.14);
-  color: #FAF7F2;
+.tx-card--dark,
+.tx-sec--white .tx-card--dark,
+.tx-sec--cream .tx-card--dark {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: rgba(255,255,255,0.16) !important;
+  color: #FAF7F2 !important;
 }
 
 /* Ecosystem Flow Strip */
