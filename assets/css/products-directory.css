@@ -29,3 +29,30 @@
     transform: none !important;
   }
 }
+
+.products-hub .hidden {
+  display: none !important;
+}
+.products-hub .ph-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.75rem;
+  background-color: #FAF7F2;
+  border: 1px solid #E5DCCD;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.products-hub .ph-search-box:focus-within {
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+.products-hub .ph-search-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  color: #141017;
+}

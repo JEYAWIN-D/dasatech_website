@@ -68,7 +68,7 @@ $schemaJson = [
 
 include __DIR__ . '/../../layouts/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/products-directory.css?v=20261227" />
+<link rel="stylesheet" href="/assets/css/products-directory.css?v=20261227b" />
 
 <div class="products-hub min-h-screen pt-16 sm:pt-20">
 
@@ -159,20 +159,21 @@ include __DIR__ . '/../../layouts/header.php';
   <!-- SECTION 2: PROMINENT PRODUCT SEARCH -->
   <section class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 -mt-6 relative z-20">
     <div class="rounded-2xl bg-white border border-[#EFE6D8] shadow-lg p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-      <div class="relative flex-1 flex items-center">
-        <span class="absolute left-4 text-slate-400 pointer-events-none"><?= icon('search', 'w-5 h-5') ?></span>
+      <div class="ph-search-box flex-1">
+        <span class="text-slate-400 shrink-0 pointer-events-none flex items-center"><?= icon('search', 'w-5 h-5') ?></span>
         <input
           id="product-search-input"
-          type="search"
+          type="text"
+          autocomplete="off"
           aria-label="Search products, industries or business solutions"
           placeholder="Search products, industries or business solutions..."
-          class="w-full pl-12 pr-10 py-3 rounded-xl bg-[#FAF7F2] border border-[#E5DCCD] text-sm text-[#141017] focus:outline-none focus:border-amber-500"
+          class="ph-search-input py-1.5"
         />
         <button
           id="product-search-clear"
           type="button"
           aria-label="Clear search"
-          class="hidden absolute right-3 px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-mono font-bold text-[#141017] cursor-pointer"
+          class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-mono font-bold text-[#141017] cursor-pointer"
         >Clear</button>
       </div>
       <div class="flex flex-wrap gap-1.5 text-[11px] font-mono px-1">
